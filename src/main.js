@@ -1,102 +1,66 @@
 import "./style.css";
 
-// Scroll-triggered fade-in animations
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-
-document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
-
-// Navbar scroll effect
-const nav = document.querySelector("nav");
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 20) {
-    nav.classList.add("shadow-md");
-    nav.classList.remove("border-transparent");
-    nav.classList.add("border-slate-200");
-  } else {
-    nav.classList.remove("shadow-md");
-    nav.classList.add("border-transparent");
-    nav.classList.remove("border-slate-200");
-  }
-});
+// Show a hairline under the nav once the page is scrolled
+const nav = document.getElementById("site-nav");
+if (nav) {
+  const update = () => {
+    const scrolled = window.scrollY > 8;
+    nav.classList.toggle("border-rule", scrolled);
+    nav.classList.toggle("border-transparent", !scrolled);
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
 
 // Mobile menu
 const toggle = document.getElementById("mobile-menu-toggle");
 const menu = document.getElementById("mobile-menu");
 const icon = document.getElementById("mobile-menu-icon");
+const ICON_OPEN = `<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/>`;
+const ICON_CLOSE = `<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>`;
 
-if (toggle && menu) {
-  toggle.addEventListener("click", () => {
-    const open = !menu.classList.contains("hidden");
-    menu.classList.toggle("hidden");
-    // Swap hamburger / X
-    if (open) {
-      icon.innerHTML = `<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>`;
-    } else {
-      icon.innerHTML = `<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>`;
-    }
-  });
-
-  menu.querySelectorAll("a").forEach((link) =>
-    link.addEventListener("click", () => {
-      menu.classList.add("hidden");
-      icon.innerHTML = `<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>`;
-    })
-  );
+function setMenu(open) {
+  menu.classList.toggle("hidden", !open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  icon.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
 }
 
-// Contact form – Web3Forms AJAX submission
-const contactForm = document.getElementById("contact-form");
+if (toggle && menu) {
+  toggle.addEventListener("click", () => setMenu(menu.classList.contains("hidden")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+}
 
-if (contactForm) {
-  const submitBtn = contactForm.querySelector('button[type="submit"]');
-  const btnText = submitBtn.innerHTML;
-  const successEl = document.getElementById("form-success");
-  const errorEl = document.getElementById("form-error");
+// Contact form: Web3Forms submission without leaving the page
+const form = document.getElementById("contact-form");
+if (form) {
+  const button = form.querySelector('button[type="submit"]');
+  const label = button.textContent;
+  const success = document.getElementById("form-success");
+  const error = document.getElementById("form-error");
 
-  contactForm.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-
-    successEl.classList.add("hidden");
-    errorEl.classList.add("hidden");
-
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = `
-      <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/>
-      </svg>
-      Sending...
-    `;
+    success.classList.add("hidden");
+    error.classList.add("hidden");
+    button.disabled = true;
+    button.textContent = "Sending…";
 
     try {
-      const res = await fetch(contactForm.action, {
+      const res = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       const data = await res.json();
-
-      if (data.success) {
-        successEl.classList.remove("hidden");
-        contactForm.reset();
-      } else {
-        errorEl.classList.remove("hidden");
-      }
+      if (!data.success) throw new Error(data.message);
+      success.classList.remove("hidden");
+      form.reset();
     } catch {
-      errorEl.classList.remove("hidden");
+      error.classList.remove("hidden");
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = btnText;
+      button.disabled = false;
+      button.textContent = label;
     }
   });
 }

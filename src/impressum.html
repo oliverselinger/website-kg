@@ -4,44 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Impressum | Selinger IT Consulting KG</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/img/favicon/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="module" src="/main.js"></script>
 </head>
-<body class="font-sans text-slate-900 antialiased">
+<body class="font-sans">
 
-  <!-- NAV -->
-  <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-lg border-b border-transparent z-50 transition-all duration-300">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="flex justify-between items-center h-[72px]">
-        <a href="/" class="flex flex-col leading-tight">
-          <span class="text-xl font-bold tracking-tight text-slate-900">Selinger</span>
-          <span class="text-xs text-slate-500 font-medium tracking-wide">IT Consulting</span>
-        </a>
-        <div class="hidden md:flex items-center gap-8">
-          <a href="/#services" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Services</a>
-          <a href="/#process" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Process</a>
-          <a href="/#about" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">About</a>
-          <a href="/#contact" class="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-colors">
-            Get in Touch
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 bg-paper/85 backdrop-blur-md border-b border-transparent transition-colors duration-300">
+    <nav class="max-w-[1180px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between" aria-label="Main">
+      <a href="/" class="font-semibold tracking-tight text-[1.0625rem]">Oliver Selinger</a>
+
+      <div class="hidden md:flex items-center gap-8 text-[0.9375rem]">
+        <a href="/#services" class="text-muted hover:text-ink transition-colors">Services</a>
+        <a href="/#work" class="text-muted hover:text-ink transition-colors">Work</a>
+        <a href="/#about" class="text-muted hover:text-ink transition-colors">About</a>
+        <a href="/#contact" class="bg-ink text-paper font-medium px-4 py-2 rounded-md hover:bg-signal transition-colors">Get in touch</a>
+      </div>
+
+      <button id="mobile-menu-toggle" class="md:hidden p-2 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg id="mobile-menu-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-rule px-6 pb-6 pt-4">
+      <div class="flex flex-col gap-4 text-lg">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/#about">About</a>
+        <a href="/#contact" class="bg-ink text-paper font-medium text-center px-4 py-3 rounded-md mt-2">Get in touch</a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- CONTENT -->
-  <main class="pt-32 pb-24">
+  <main id="main" class="pt-32 pb-24 lg:pt-40 min-h-[calc(100vh-6.25rem)]">
     <div class="max-w-[720px] mx-auto px-6 lg:px-8">
-      <h1 class="text-3xl font-bold tracking-tight text-slate-900 mb-8">Impressum</h1>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.05] mb-8">Impressum</h1>
 
-      <div class="prose prose-slate max-w-none space-y-4 text-base text-slate-600 leading-relaxed">
-        <p class="font-semibold text-slate-900">Verantwortlich f&uuml;r den Inhalt:</p>
+      <div class="space-y-4 text-base text-ink/85 leading-relaxed">
+        <p class="font-semibold text-ink">Verantwortlich f&uuml;r den Inhalt:</p>
         <p>selinger.co.at</p>
-        <p class="font-semibold text-slate-900">Selinger - IT Consulting KG</p>
+        <p class="font-semibold text-ink">Selinger - IT Consulting KG</p>
         <p>Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik</p>
         <p>
           Breitenfelder Gasse 13/6<br>
@@ -56,24 +61,15 @@
     </div>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-slate-900 text-white py-12">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
-        <div>
-          <div class="flex flex-col leading-tight mb-2">
-            <span class="text-lg font-bold">Selinger</span>
-            <span class="text-xs text-slate-500 font-medium">IT Consulting KG</span>
-          </div>
-          <p class="text-sm text-slate-500">Cloud &middot; AI &middot; Enterprise Architecture</p>
-        </div>
-        <div class="flex gap-8">
-          <a href="/impressum.html" class="text-sm text-slate-400 hover:text-white transition-colors">Impressum</a>
-          <a href="/datenschutz.html" class="text-sm text-slate-400 hover:text-white transition-colors">Datenschutz</a>
-        </div>
-      </div>
-      <div class="pt-8 border-t border-slate-800">
-        <p class="text-sm text-slate-600">&copy; 2025 Selinger - IT Consulting KG. All rights reserved.</p>
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="bg-ink text-paper/70 py-10 text-sm">
+    <div class="max-w-[1180px] mx-auto px-6 lg:px-10 flex flex-col md:flex-row justify-between gap-6">
+      <p>&copy; 2026 Selinger IT Consulting KG, Vienna</p>
+      <div class="flex gap-6">
+        <a href="/impressum.html" class="hover:text-paper">Impressum</a>
+        <a href="/datenschutz.html" class="hover:text-paper">Datenschutz</a>
+        <a href="https://github.com/oliverselinger" class="hover:text-paper" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/oliver-selinger-empowering-privacy" class="hover:text-paper" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </footer>

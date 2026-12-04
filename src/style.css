@@ -1,40 +1,16 @@
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
-  --color-slate-950: #020617;
-
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdbfe;
-  --color-blue-400: #60a5fa;
-  --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
-  --color-blue-700: #1d4ed8;
-  --color-blue-800: #1e40af;
-  --color-blue-900: #1e3a5f;
-
-  --color-emerald-50: #ecfdf5;
-  --color-emerald-200: #a7f3d0;
-  --color-emerald-400: #34d399;
-  --color-emerald-500: #10b981;
-  --color-emerald-600: #059669;
-  --color-emerald-700: #047857;
-
-  --color-red-50: #fef2f2;
-  --color-red-200: #fecaca;
-  --color-red-700: #b91c1c;
+  /* Palette: cool paper, deep navy ink, Vienna tram red used sparingly */
+  --color-paper: #f2f4f6;
+  --color-ink: #0e2233;
+  --color-muted: #56677a;
+  --color-rule: #d3dae1;
+  --color-signal: #c8231b;
+  --color-signal-dark: #a51c15;
 }
 
 @layer base {
@@ -43,27 +19,96 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  body {
+    @apply bg-paper text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
 }
 
-/* Scroll-triggered fade-in */
-.fade-in {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-}
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Staggered children */
-.stagger > .fade-in:nth-child(1) { transition-delay: 0ms; }
-.stagger > .fade-in:nth-child(2) { transition-delay: 120ms; }
-.stagger > .fade-in:nth-child(3) { transition-delay: 240ms; }
-.stagger > .fade-in:nth-child(4) { transition-delay: 360ms; }
-
-/* Disabled button */
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+/* ── Hero entrance: the one orchestrated motion on load ── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.24s; }
+.rise-4 { animation-delay: 0.36s; }
+
+/* ── The line: twenty years of projects as stops on one route ── */
+.line {
+  --rail-x: 0.4375rem; /* centre of the 0.875rem stop column */
+  position: relative;
+}
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: var(--rail-x);
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+}
+.line::before { background: var(--color-rule); }
+.line::after {
+  background: var(--color-signal);
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .line::after {
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 70%;
+  }
+}
+@keyframes draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.stop { position: relative; }
+.stop-dot {
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 3px solid var(--color-signal);
+  z-index: 1;
+}
+.stop-current .stop-dot {
+  background: var(--color-signal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-signal) 18%, transparent);
+}
+.stop-minor .stop-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  left: 0.125rem;
+  top: 0.4rem;
+  border-width: 2px;
+}
+
+@media (min-width: 1024px) {
+  .line { --rail-x: 10.4375rem; } /* 9rem date column + 1rem gap + half stop */
+  .stop-dot { left: 10rem; }
+  .stop-minor .stop-dot { left: 10.125rem; }
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }

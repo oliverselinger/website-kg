@@ -1,503 +1,370 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Selinger IT Consulting | Cloud, AI & Enterprise Architecture</title>
-  <meta name="description" content="Enterprise IT consulting for cloud migration, AI adoption, and software architecture. We help mid-sized companies and enterprises in DACH modernize their IT.">
-  <meta property="og:title" content="Selinger IT Consulting | Cloud, AI & Enterprise Architecture">
-  <meta property="og:description" content="We help enterprises modernize — from cloud migration to AI adoption.">
+  <title>Oliver Selinger | Freelance Software Engineer &amp; Architect, Vienna</title>
+  <meta name="description" content="Freelance software engineer and architect in Vienna with 20 years of experience. Go and Java backends, Svelte frontends, cloud infrastructure and AI systems for banking, telecoms and international organizations.">
+  <meta property="og:title" content="Oliver Selinger | Freelance Software Engineer &amp; Architect">
+  <meta property="og:description" content="Reliable software, built end to end. 20 years of systems for OeNB, Hutchison Drei and the World Bank.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://selinger.co.at">
+  <meta property="og:image" content="https://selinger.co.at/img/oliver.jpg">
+  <meta name="theme-color" content="#f2f4f6">
   <link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/img/favicon/favicon.ico">
   <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="module" src="/main.js"></script>
 </head>
-<body class="font-sans text-slate-900 antialiased">
+<body class="font-sans">
 
-  <!-- ═══════════════════════════ NAV ═══════════════════════════ -->
-  <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-lg border-b border-transparent z-50 transition-all duration-300">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="flex justify-between items-center h-[72px]">
-        <!-- Logo -->
-        <a href="/" class="flex flex-col leading-tight">
-          <span class="text-xl font-bold tracking-tight text-slate-900">Selinger</span>
-          <span class="text-xs text-slate-500 font-medium tracking-wide">IT Consulting</span>
-        </a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:text-paper focus:px-4 focus:py-2">Skip to content</a>
 
-        <!-- Desktop nav -->
-        <div class="hidden md:flex items-center gap-8">
-          <a href="#services" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Services</a>
-          <a href="#process" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Process</a>
-          <a href="#about" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">About</a>
-          <a href="#contact" class="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-colors">
-            Get in Touch
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 bg-paper/85 backdrop-blur-md border-b border-transparent transition-colors duration-300">
+    <nav class="max-w-[1180px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between" aria-label="Main">
+      <a href="/" class="font-semibold tracking-tight text-[1.0625rem]">Oliver Selinger</a>
 
-        <!-- Mobile toggle -->
-        <button id="mobile-menu-toggle" class="md:hidden p-2 -mr-2 text-slate-600 hover:text-slate-900" aria-label="Menu">
-          <svg id="mobile-menu-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
-          </svg>
-        </button>
+      <div class="hidden md:flex items-center gap-8 text-[0.9375rem]">
+        <a href="#services" class="text-muted hover:text-ink transition-colors">Services</a>
+        <a href="#work" class="text-muted hover:text-ink transition-colors">Work</a>
+        <a href="#about" class="text-muted hover:text-ink transition-colors">About</a>
+        <a href="#contact" class="bg-ink text-paper font-medium px-4 py-2 rounded-md hover:bg-signal transition-colors">Get in touch</a>
       </div>
 
-      <!-- Mobile menu -->
-      <div id="mobile-menu" class="md:hidden hidden pb-6 border-t border-slate-200 pt-4">
-        <div class="flex flex-col gap-4">
-          <a href="#services" class="text-base font-medium text-slate-600 hover:text-slate-900 transition-colors">Services</a>
-          <a href="#process" class="text-base font-medium text-slate-600 hover:text-slate-900 transition-colors">Process</a>
-          <a href="#about" class="text-base font-medium text-slate-600 hover:text-slate-900 transition-colors">About</a>
-          <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-lg hover:bg-slate-800 transition-colors mt-2">
-            Get in Touch
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
+      <button id="mobile-menu-toggle" class="md:hidden p-2 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg id="mobile-menu-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-rule px-6 pb-6 pt-4">
+      <div class="flex flex-col gap-4 text-lg">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="bg-ink text-paper font-medium text-center px-4 py-3 rounded-md mt-2">Get in touch</a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
-  <section class="pt-40 pb-24 lg:pt-48 lg:pb-32 relative overflow-hidden">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div>
-          <!-- Badge -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-8">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-            Cloud &middot; AI &middot; Enterprise Architecture
-          </div>
+  <main id="main">
 
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.1] tracking-tight text-slate-900 mb-6">
-            We modernize enterprise IT&nbsp;&mdash; from cloud&nbsp;migration to AI&nbsp;adoption.
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <div class="max-w-[1180px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-10 items-end">
+        <div class="lg:col-span-8">
+          <p class="rise text-muted text-lg mb-6">Software engineer &amp; architect, Vienna</p>
+          <h1 class="rise rise-2 text-[2.75rem] sm:text-6xl lg:text-[5.25rem] font-bold leading-[0.98] tracking-[-0.035em] text-balance mb-8">
+            Reliable software, built end&nbsp;to&nbsp;end by one experienced engineer.
           </h1>
-
-          <p class="text-lg sm:text-xl text-slate-500 leading-relaxed mb-10 max-w-2xl">
-            Selinger IT Consulting helps mid-sized companies and enterprises modernize their infrastructure, adopt AI, and ship faster. With 20+ years of hands-on architecture experience.
+          <p class="rise rise-3 text-lg sm:text-xl text-muted leading-relaxed max-w-[38em] mb-10">
+            For 20 years I have built systems for banking and payments, telecoms, logistics and international organizations. Backend, data model, frontend and the infrastructure to run them, from the first spec to production. Today that also means AI: agentic development workflows, custom agent skills, AI-driven automation workflows, and AI features built on your own data.
           </p>
-
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-slate-900 text-white text-base font-semibold px-8 py-4 rounded-xl hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/10">
-              Book a Free Architecture Review
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#services" class="inline-flex items-center justify-center gap-2 text-slate-600 text-base font-semibold px-8 py-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors">
-              See Our Services
-            </a>
+          <div class="rise rise-4 flex flex-col sm:flex-row gap-3">
+            <a href="#contact" class="inline-flex justify-center items-center bg-signal text-white font-semibold px-7 py-4 rounded-md hover:bg-signal-dark transition-colors">Tell me about your project</a>
+            <a href="#work" class="inline-flex justify-center items-center font-semibold px-7 py-4 rounded-md border border-ink/20 hover:border-ink transition-colors">See selected work</a>
           </div>
         </div>
 
-        <!-- Hero image -->
-        <div class="hidden lg:block relative">
-          <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-slate-900/20">
-            <img src="/img/hero.jpg" alt="Modern data center and cloud infrastructure" class="w-full h-[480px] object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent"></div>
-          </div>
-          <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-blue-500/10 rounded-2xl -z-10"></div>
-          <div class="absolute -top-6 -right-6 w-32 h-32 bg-emerald-500/10 rounded-full -z-10"></div>
-        </div>
+        <figure class="rise rise-3 lg:col-span-4 max-w-[240px] sm:max-w-[320px] lg:max-w-none">
+          <img src="/img/oliver.jpg" alt="Portrait of Oliver Selinger" width="900" height="1061" class="w-full aspect-[4/5] object-cover object-top rounded-md bg-rule">
+          <figcaption class="mt-3 text-sm text-muted">Oliver Selinger</figcaption>
+        </figure>
       </div>
 
-      <!-- Client trust bar -->
-      <div class="mt-20 pt-10 border-t border-slate-100">
-        <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6">Trusted by</p>
-        <div class="flex items-center gap-12 flex-wrap">
-          <img src="/img/cust1.png" alt="Drei" class="h-8 object-contain opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-          <img src="/img/cust2.png" alt="Quenta" class="h-8 object-contain opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-          <img src="/img/worldbank.svg" alt="World Bank" class="h-8 object-contain opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-          <img src="/img/oenb.svg" alt="Oesterreichische Nationalbank" class="h-8 object-contain opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-          <img src="/img/bearingpoint.svg" alt="BearingPoint" class="h-8 object-contain opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-          <img src="/img/it-experts.png" alt="IT-Experts" class="h-8 object-contain opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
+      <!-- Clients -->
+      <div class="max-w-[1180px] mx-auto px-6 lg:px-10 mt-20 lg:mt-24">
+        <div class="border-t border-rule pt-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
+          <p class="text-sm text-muted shrink-0">Clients and partners</p>
+          <div class="flex items-center gap-x-10 gap-y-6 flex-wrap">
+            <img src="/img/oenb.svg" alt="Oesterreichische Nationalbank" class="h-7 object-contain grayscale opacity-60">
+            <img src="/img/worldbank.svg" alt="World Bank" class="h-7 object-contain grayscale opacity-60">
+            <img src="/img/cust1.png" alt="Drei" class="h-8 object-contain grayscale opacity-60">
+            <img src="/img/cust2.png" alt="QENTA" class="h-7 object-contain grayscale opacity-60">
+            <img src="/img/bearingpoint.svg" alt="BearingPoint" class="h-7 object-contain grayscale opacity-60">
+            <img src="/img/it-experts.png" alt="IT-Experts" class="h-7 object-contain grayscale opacity-60">
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ═══════════════════════════ PROBLEM STATEMENT ═══════════════════════════ -->
-  <section class="py-24 bg-slate-50">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-16 fade-in">
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">
-          Your competitors are already modernizing.
-        </h2>
-        <p class="text-lg text-slate-500 leading-relaxed">
-          Legacy systems slow you down. Cloud-native competitors ship 10x faster. AI is redefining every industry. The gap is growing.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger">
-        <div class="fade-in bg-white border border-slate-200 rounded-2xl p-8 hover:shadow-lg hover:border-slate-300 transition-all duration-300">
-          <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center mb-5">
-            <svg class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 0 6h13.5a3 3 0 1 0 0-6m-16.5-3a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3m-19.5 0a4.5 4.5 0 0 1 .9-2.7L5.737 5.1a3.375 3.375 0 0 1 2.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 0 1 .9 2.7m0 0a3 3 0 0 1-3 3m0 3h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Zm-3 6h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Z"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-slate-900 mb-2">Legacy infrastructure</h3>
-          <p class="text-sm text-slate-500 leading-relaxed">On-premise systems, manual deployments, and monolithic architectures draining your team's velocity and budget.</p>
+    <!-- ═══════════════ SERVICES ═══════════════ -->
+    <section id="services" class="scroll-mt-16 bg-ink text-paper py-24 lg:py-32">
+      <div class="max-w-[1180px] mx-auto px-6 lg:px-10">
+        <div class="max-w-[40rem] mb-16">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.05] mb-5">What I can do for you</h2>
+          <p class="text-lg text-paper/70 leading-relaxed">You hire me, and I do the work. No account managers, no juniors learning on your project. I join your team or take full ownership, whichever you need.</p>
         </div>
 
-        <div class="fade-in bg-white border border-slate-200 rounded-2xl p-8 hover:shadow-lg hover:border-slate-300 transition-all duration-300">
-          <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center mb-5">
-            <svg class="w-5 h-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-slate-900 mb-2">AI readiness gap</h3>
-          <p class="text-sm text-slate-500 leading-relaxed">Your industry is adopting AI-powered workflows, but your team doesn't know where to start or how to integrate safely.</p>
-        </div>
+        <div class="grid md:grid-cols-3 gap-12 md:gap-10 lg:gap-16">
+          <article class="border-t-2 border-signal pt-6">
+            <h3 class="text-2xl font-semibold tracking-tight mb-4">Build your product</h3>
+            <p class="text-paper/70 leading-relaxed mb-6">I take a product from the first spec to production and keep it running: Go or Java backends, clean SQL data models, Svelte and TypeScript frontends, plus CI/CD, Kubernetes and monitoring.</p>
+            <ul class="space-y-2 text-[0.9375rem] text-paper/90">
+              <li>Backends and REST APIs</li>
+              <li>Web apps and embeddable widgets</li>
+              <li>Infrastructure as code, CI/CD, observability</li>
+            </ul>
+          </article>
 
-        <div class="fade-in bg-white border border-slate-200 rounded-2xl p-8 hover:shadow-lg hover:border-slate-300 transition-all duration-300">
-          <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-5">
-            <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-slate-900 mb-2">Scaling bottlenecks</h3>
-          <p class="text-sm text-slate-500 leading-relaxed">Architecture decisions made years ago are now the ceiling for your growth. Rearchitecting feels risky without the right guidance.</p>
+          <article class="border-t-2 border-signal pt-6">
+            <h3 class="text-2xl font-semibold tracking-tight mb-4">Make AI part of how you work</h3>
+            <p class="text-paper/70 leading-relaxed mb-6">I set up AI coding agents for your team with clear guardrails: agents write specs, code and tests, while people approve every design and review every change. I also automate business workflows with AI, and build assistants that answer from your own data and hand over to a person when they are not sure.</p>
+            <ul class="space-y-2 text-[0.9375rem] text-paper/90">
+              <li>Agent setup and guardrails for development teams</li>
+              <li>Spec-first workflows and custom agent skills</li>
+              <li>AI automation of business workflows</li>
+              <li>Assistants and search on your own data (RAG)</li>
+            </ul>
+          </article>
+
+          <article class="border-t-2 border-signal pt-6">
+            <h3 class="text-2xl font-semibold tracking-tight mb-4">Review and modernize</h3>
+            <p class="text-paper/70 leading-relaxed mb-6">A second opinion on your architecture or code, and a plan to get from where you are to where you need to be. I prefer simple, robust designs: a well-cut modular monolith often beats a dozen microservices.</p>
+            <ul class="space-y-2 text-[0.9375rem] text-paper/90">
+              <li>Architecture and code reviews</li>
+              <li>Legacy migrations without downtime surprises</li>
+              <li>Performance and reliability work</li>
+            </ul>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ═══════════════════════════ SERVICES ═══════════════════════════ -->
-  <section id="services" class="py-24 scroll-mt-20">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="max-w-2xl mb-16 fade-in">
-        <p class="text-sm font-semibold text-blue-600 uppercase tracking-widest mb-3">Services</p>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">
-          Three ways we help you modernize.
-        </h2>
-        <p class="text-lg text-slate-500">From strategy to hands-on implementation &mdash; we work alongside your team to deliver lasting results.</p>
+    <!-- ═══════════════ WORK ═══════════════ -->
+    <section id="work" class="scroll-mt-16 py-24 lg:py-32">
+      <div class="max-w-[1180px] mx-auto px-6 lg:px-10">
+        <div class="max-w-[40rem] mb-16 lg:ml-[13.875rem]">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.05] mb-5">Selected work</h2>
+          <p class="text-lg text-muted leading-relaxed">Twenty years on one line, newest first. Filled stops are projects I am still working on.</p>
+        </div>
+
+        <ol class="line space-y-16">
+
+          <li class="stop stop-current pl-10 lg:pl-0 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-x-[4.875rem]">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <p class="text-sm text-muted tabular-nums lg:text-right lg:pt-1 mb-2 lg:mb-0">2026 – today</p>
+            <div class="max-w-[44rem]">
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">ADA, an AI customer service assistant</h3>
+              <p class="text-muted mt-1 mb-4">Hutchison Drei, lead developer</p>
+              <p class="leading-relaxed mb-3">A multilingual chatbot platform serving several brands, currently Hörbi and eety. Each brand's data is strictly separated. Answers come only from that brand's approved knowledge, cite their sources, and go to a human when the evidence is thin.</p>
+              <p class="leading-relaxed text-muted mb-4">Hybrid search combines PostgreSQL full-text search and pgvector with Reciprocal Rank Fusion. Development runs spec-first with Claude Code: every non-trivial change is proposed, designed and approved before code is written.</p>
+              <p class="text-sm text-muted"><span class="text-ink font-medium">Stack:</span> Go, PostgreSQL, pgvector, Azure OpenAI, Svelte, TypeScript, Entra ID, Kubernetes, Claude Code, OpenSpec</p>
+            </div>
+          </li>
+
+          <li class="stop pl-10 lg:pl-0 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-x-[4.875rem]">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <p class="text-sm text-muted tabular-nums lg:text-right lg:pt-1 mb-2 lg:mb-0">2023 – 2026</p>
+            <div class="max-w-[44rem]">
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">zeitkapsl.eu, an encrypted photo cloud</h3>
+              <p class="text-muted mt-1 mb-4">Own company, founder and CEO</p>
+              <p class="leading-relaxed mb-3">A European alternative to Google Photos and iCloud. Photos are encrypted on the device before upload, face recognition runs locally, and data is replicated across two EU data centers. It grew to 3,000 users storing 45&nbsp;TB.</p>
+              <p class="leading-relaxed text-muted mb-4">Open-source Android and iOS apps, desktop and CLI clients, search by faces, places and text, shared albums and subscriptions.</p>
+              <p class="text-sm text-muted"><span class="text-ink font-medium">Stack:</span> Go, PostgreSQL, Svelte, Ansible, Prometheus, Grafana, Loki, GitHub Actions</p>
+            </div>
+          </li>
+
+          <li class="stop stop-current pl-10 lg:pl-0 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-x-[4.875rem]">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <p class="text-sm text-muted tabular-nums lg:text-right lg:pt-1 mb-2 lg:mb-0">2022 – today</p>
+            <div class="max-w-[44rem]">
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">GISI, cloud phone system integration</h3>
+              <p class="text-muted mt-1 mb-4">Hutchison Drei, lead developer</p>
+              <p class="leading-relaxed mb-3">The backend behind Drei's cloud PBX product, managing 8,000 phone systems with 30,000 subscribers. It sets up and changes companies and their extensions across the PBX vendor, the CRM and the central customer database, and migrated customers off the legacy platform in scheduled cutover windows.</p>
+              <p class="leading-relaxed text-muted mb-4">Plain Java 25 without a framework, built into one runnable jar, with rate limiting, bulkheads and an in-house schema migration tool that runs the same SQL on Oracle and H2.</p>
+              <p class="text-sm text-muted"><span class="text-ink font-medium">Stack:</span> Java 25, Undertow, JAX-WS, Resilience4j, Oracle, SvelteKit, Testcontainers, Kubernetes, Terraform, Vault</p>
+            </div>
+          </li>
+
+          <li class="stop pl-10 lg:pl-0 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-x-[4.875rem]">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <p class="text-sm text-muted tabular-nums lg:text-right lg:pt-1 mb-2 lg:mb-0">2021 – 2023</p>
+            <div class="max-w-[44rem]">
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">Card payment processing in under 150 milliseconds</h3>
+              <p class="text-muted mt-1 mb-4">QENTA Payment CEE, lead developer</p>
+              <p class="leading-relaxed mb-3">The card-issuing processor of a PCI-regulated payment platform in Central and Eastern Europe. Every card payment had a 150&nbsp;ms deadline. A dead man's switch aborts and rolls back the moment a request cannot finish in time, instead of reversing the transaction later.</p>
+              <p class="text-sm text-muted"><span class="text-ink font-medium">Stack:</span> Java 17, Jetty, JDBC, MariaDB clusters, Keycloak, Vue, Prometheus, Grafana</p>
+            </div>
+          </li>
+
+          <li class="stop pl-10 lg:pl-0 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-x-[4.875rem]">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <p class="text-sm text-muted tabular-nums lg:text-right lg:pt-1 mb-2 lg:mb-0">2021 – 2022</p>
+            <div class="max-w-[44rem]">
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">Virtual server control panel</h3>
+              <p class="text-muted mt-1 mb-4">Hutchison Drei, lead developer</p>
+              <p class="leading-relaxed mb-3">A self-service cloud panel on OpenStack where business customers order and manage virtual servers.</p>
+              <p class="text-sm text-muted"><span class="text-ink font-medium">Stack:</span> Java 16, Jetty, Svelte, Oracle, OpenStack, Ansible</p>
+            </div>
+          </li>
+
+          <li class="stop stop-current pl-10 lg:pl-0 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-x-[4.875rem]">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <p class="text-sm text-muted tabular-nums lg:text-right lg:pt-1 mb-2 lg:mb-0">2019 – today</p>
+            <div class="max-w-[44rem]">
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">Resolution Simulator, a financial-crisis exercise platform</h3>
+              <p class="text-muted mt-1 mb-4">World Bank, sole developer and platform provider</p>
+              <p class="leading-relaxed mb-3">A browser-based simulation where participants work through a financial crisis together in real time: simulated mail, group chat, news feed, market data and a game clock run by a control team. About five exercises a year, in countries such as Pakistan, Kenya, Colombia and South Africa.</p>
+              <p class="leading-relaxed text-muted mb-4">I designed, built and operate all of it, including machine translation, video conferencing, end-to-end tests and infrastructure as code.</p>
+              <p class="text-sm text-muted"><span class="text-ink font-medium">Stack:</span> Go, SQLite, Litestream, SvelteKit, WebSockets, DeepL, Playwright, OpenTofu, Hetzner Cloud</p>
+            </div>
+          </li>
+
+          <li class="stop stop-current pl-10 lg:pl-0 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-x-[4.875rem]">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <p class="text-sm text-muted tabular-nums lg:text-right lg:pt-1 mb-2 lg:mb-0">2019 – today</p>
+            <div class="max-w-[44rem]">
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight">Business customer platform</h3>
+              <p class="text-muted mt-1 mb-4">Hutchison Drei, full-stack developer</p>
+              <p class="leading-relaxed mb-3">Drei Austria's platform for business subscriptions: product catalogue, service provisioning, commissioning and the integrations with shop and charging. Kept current from Java 11 to 25 and Spring Boot 4.</p>
+              <p class="text-sm text-muted"><span class="text-ink font-medium">Stack:</span> Java, Spring Boot, Oracle, Liquibase, RabbitMQ, Svelte, Cypress</p>
+            </div>
+          </li>
+
+          <!-- Earlier projects: smaller stops on the same line -->
+          <li class="stop stop-minor pl-10 lg:pl-0 lg:grid lg:grid-cols-[9rem_1fr] lg:gap-x-[4.875rem] pt-4">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <p class="text-sm text-muted tabular-nums lg:text-right lg:pt-1 mb-2 lg:mb-0">2006 – 2019</p>
+            <div class="max-w-[44rem]">
+              <h3 class="text-xl font-semibold tracking-tight mb-5">Earlier projects</h3>
+              <dl class="grid sm:grid-cols-[7.5rem_1fr] gap-x-6 gap-y-3 text-[0.9375rem]">
+                <dt class="text-muted tabular-nums">2018 – 2019</dt><dd>Digital transport monitoring for a logistics company, microservice architecture</dd>
+                <dt class="text-muted tabular-nums">2014 – 2018</dt><dd>Austrian settlement and transaction interface for interbank payments, OeNB, lead developer</dd>
+                <dt class="text-muted tabular-nums">2012 – 2014</dt><dd>Clearing service for bulk payments, OeNB</dd>
+                <dt class="text-muted tabular-nums">2011 – 2012</dt><dd>Cross-platform mobile development framework for mobile gaming, solutions architect</dd>
+                <dt class="text-muted tabular-nums">2010 – 2011</dt><dd>Smart shopping assistant, lead developer</dd>
+                <dt class="text-muted tabular-nums">2009 – 2010</dt><dd>Tourmis, a tourism web portal</dd>
+                <dt class="text-muted tabular-nums">2006 – 2008</dt><dd>Rule management system and a digital sticker album platform</dd>
+              </dl>
+            </div>
+          </li>
+        </ol>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 stagger">
-        <!-- Cloud Consulting -->
-        <div class="fade-in group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all duration-300 flex flex-col">
-          <div class="h-48 overflow-hidden">
-            <img src="/img/cloud.jpg" alt="Cloud infrastructure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          </div>
-          <div class="p-8 flex flex-col flex-1">
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">Cloud Consulting</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-6">Migrate, optimize, and scale your infrastructure on AWS or Azure. From lift-and-shift to cloud-native rearchitecture.</p>
-          <ul class="mt-auto space-y-3">
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              Cloud Architecture Reviews
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              AWS / Azure Migration
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              Kubernetes &amp; Container Strategy
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              Infrastructure as Code (Terraform)
-            </li>
+    <!-- ═══════════════ HOW I WORK + SKILLS ═══════════════ -->
+    <section id="about" class="scroll-mt-16 bg-white border-y border-rule py-24 lg:py-32">
+      <div class="max-w-[1180px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16 lg:gap-10">
+        <div class="lg:col-span-6">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.05] mb-10">How I work</h2>
+          <dl class="space-y-8">
+            <div>
+              <dt class="text-xl font-semibold tracking-tight mb-2">You talk to the person who writes the code</dt>
+              <dd class="text-muted leading-relaxed">Selinger IT Consulting is me. Decisions don't get lost between a sales team and a delivery team, and you always know who is responsible.</dd>
+            </div>
+            <div>
+              <dt class="text-xl font-semibold tracking-tight mb-2">Simple before clever</dt>
+              <dd class="text-muted leading-relaxed">Fewer moving parts, plain SQL, boring technology where it fits. Systems that the next developer can understand and operate.</dd>
+            </div>
+            <div>
+              <dt class="text-xl font-semibold tracking-tight mb-2">AI speeds things up, people stay in charge</dt>
+              <dd class="text-muted leading-relaxed">I use coding agents every day in a spec-first process. Every design is approved and every pull request is reviewed by a human.</dd>
+            </div>
+            <div>
+              <dt class="text-xl font-semibold tracking-tight mb-2">You own everything</dt>
+              <dd class="text-muted leading-relaxed">Code, documentation, infrastructure and monitoring are handed over so your team can run and extend the result without me.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-5 lg:col-start-8">
+          <h2 class="text-2xl font-semibold tracking-tight mb-6">Tools I use</h2>
+          <dl class="divide-y divide-rule border-y border-rule text-[0.9375rem]">
+            <div class="py-4 grid grid-cols-[7.5rem_1fr] gap-4"><dt class="text-muted">AI</dt><dd>Claude Code, OpenSpec, Azure OpenAI, RAG, hybrid search</dd></div>
+            <div class="py-4 grid grid-cols-[7.5rem_1fr] gap-4"><dt class="text-muted">Backend</dt><dd>Go, Java 8–25, Spring Boot, Undertow, Jetty, Hibernate</dd></div>
+            <div class="py-4 grid grid-cols-[7.5rem_1fr] gap-4"><dt class="text-muted">Frontend</dt><dd>Svelte, TypeScript, Tailwind CSS, Vue, Angular</dd></div>
+            <div class="py-4 grid grid-cols-[7.5rem_1fr] gap-4"><dt class="text-muted">Data</dt><dd>PostgreSQL, Oracle, MariaDB, SQLite, Kafka, RabbitMQ</dd></div>
+            <div class="py-4 grid grid-cols-[7.5rem_1fr] gap-4"><dt class="text-muted">Operations</dt><dd>Kubernetes, Docker, Terraform, Ansible, Azure, Vault, GitHub Actions, Prometheus, Grafana, Loki</dd></div>
+          </dl>
+
+          <h2 class="text-2xl font-semibold tracking-tight mt-14 mb-6">Background</h2>
+          <ul class="space-y-3 text-[0.9375rem] leading-relaxed">
+            <li>Dipl.-Ing. Software Engineering, TU Wien, with honors</li>
+            <li>Mag. Informatics and Management, University of Vienna</li>
+            <li>Oracle Certified Master, Java EE Enterprise Architect</li>
+            <li>Oracle Certified Professional, Java SE 11</li>
+            <li>Certified Professional for Requirements Engineering</li>
           </ul>
-          </div>
+          <p class="text-muted text-[0.9375rem] mt-6">German and English. Away from the keyboard: mountain biking, climbing, skiing and diving.</p>
         </div>
+      </div>
+    </section>
 
-        <!-- AI & Automation -->
-        <div class="fade-in group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all duration-300 flex flex-col">
-          <div class="h-48 overflow-hidden">
-            <img src="/img/ai.jpg" alt="Artificial intelligence and automation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          </div>
-          <div class="p-8 flex flex-col flex-1">
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">AI &amp; Automation</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-6">Integrate AI into your business processes. We build LLM-powered tools, internal copilots, and automation workflows that deliver measurable ROI.</p>
-          <ul class="mt-auto space-y-3">
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              LLM Integration &amp; Copilots
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              AI Workflow Automation
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              RAG Systems &amp; Knowledge Bases
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              AI Strategy &amp; Readiness Assessment
-            </li>
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section id="contact" class="scroll-mt-16 py-24 lg:py-32">
+      <div class="max-w-[1180px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-14 lg:gap-10">
+        <div class="lg:col-span-5">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.05] mb-6">Tell me about your project</h2>
+          <p class="text-lg text-muted leading-relaxed mb-10">What are you building, and where are you stuck? I'll reply within one working day.</p>
+          <ul class="space-y-3">
+            <li><a href="mailto:office@selinger.co.at" class="font-medium underline decoration-rule underline-offset-4 hover:decoration-signal">o<!--nospam-->ffice@<!--nospam-->selinger.co.at</a></li>
+            <li><a href="https://www.linkedin.com/in/oliver-selinger-empowering-privacy" class="font-medium underline decoration-rule underline-offset-4 hover:decoration-signal" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/oliverselinger" class="font-medium underline decoration-rule underline-offset-4 hover:decoration-signal" rel="noopener">GitHub</a></li>
+            <li class="text-muted">Based in Vienna, working across Austria, Germany and Switzerland</li>
           </ul>
-          </div>
         </div>
 
-        <!-- Software Architecture -->
-        <div class="fade-in group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-slate-300 transition-all duration-300 flex flex-col">
-          <div class="h-48 overflow-hidden">
-            <img src="/img/architecture.jpg" alt="Server room and system architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          </div>
-          <div class="p-8 flex flex-col flex-1">
-          <h3 class="text-xl font-semibold text-slate-900 mb-3">Software Architecture</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-6">Untangle complexity. We audit your systems, reduce technical debt, and design architectures that support your next 5 years of growth.</p>
-          <ul class="mt-auto space-y-3">
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              Architecture Reviews &amp; Audits
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              Legacy System Modernization
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              Microservices &amp; Distributed Systems
-            </li>
-            <li class="flex items-center gap-3 text-sm text-slate-600">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              Code Quality &amp; Clean Code
-            </li>
-          </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════ TECHNOLOGY ═══════════════════════════ -->
-  <section class="py-20 bg-slate-50">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="text-center mb-12 fade-in">
-        <p class="text-sm font-semibold text-blue-600 uppercase tracking-widest mb-3">Technology</p>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Deep expertise across the modern stack.</h2>
-      </div>
-      <div class="flex flex-wrap justify-center gap-3 fade-in">
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">AWS</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">Azure</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">Kubernetes</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">Terraform</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">Docker</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">Java</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">Go</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">TypeScript</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">Python</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">LLM / OpenAI / Claude</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">RAG</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">CI/CD</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">PostgreSQL</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">Kafka</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">gRPC</span>
-        <span class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700">REST</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════ PROCESS ═══════════════════════════ -->
-  <section id="process" class="py-24 scroll-mt-20">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="max-w-2xl mb-16 fade-in">
-        <p class="text-sm font-semibold text-blue-600 uppercase tracking-widest mb-3">Process</p>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">How we work.</h2>
-        <p class="text-lg text-slate-500">No 80-page decks. Clear priorities, realistic timelines, honest trade-offs.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 stagger">
-        <div class="fade-in relative">
-          <div class="text-5xl font-bold text-slate-100 mb-4">01</div>
-          <h3 class="text-base font-semibold text-slate-900 mb-2">Discovery &amp; Audit</h3>
-          <p class="text-sm text-slate-500 leading-relaxed">We audit your current systems, understand your constraints, and identify the highest-impact opportunities.</p>
-        </div>
-
-        <div class="fade-in relative">
-          <div class="text-5xl font-bold text-slate-100 mb-4">02</div>
-          <h3 class="text-base font-semibold text-slate-900 mb-2">Strategy &amp; Architecture</h3>
-          <p class="text-sm text-slate-500 leading-relaxed">We design a concrete roadmap. Clear priorities, realistic timelines, and honest trade-offs.</p>
-        </div>
-
-        <div class="fade-in relative">
-          <div class="text-5xl font-bold text-slate-100 mb-4">03</div>
-          <h3 class="text-base font-semibold text-slate-900 mb-2">Build &amp; Implement</h3>
-          <p class="text-sm text-slate-500 leading-relaxed">Hands-on implementation alongside your team. We write production code, not just slide decks.</p>
-        </div>
-
-        <div class="fade-in relative">
-          <div class="text-5xl font-bold text-slate-100 mb-4">04</div>
-          <h3 class="text-base font-semibold text-slate-900 mb-2">Transfer &amp; Enable</h3>
-          <p class="text-sm text-slate-500 leading-relaxed">Documentation, training, and enablement so your team owns the result. We leave you stronger.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
-  <section id="about" class="py-24 bg-slate-50 scroll-mt-20">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div class="fade-in">
-          <p class="text-sm font-semibold text-blue-600 uppercase tracking-widest mb-3">About</p>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-6">
-            20+ years building enterprise systems that last.
-          </h2>
-          <p class="text-lg text-slate-500 leading-relaxed mb-6">
-            Selinger IT Consulting was founded with a clear thesis: enterprise software should be built to last &mdash; clean, scalable, and maintainable. We bring deep hands-on experience in distributed systems, cloud architecture, and now AI integration to every engagement.
-          </p>
-          <p class="text-lg text-slate-500 leading-relaxed mb-8">
-            Based in Vienna, we work with mid-sized companies and enterprises across the DACH region. Our clients are CTOs, CIOs, and engineering leaders who need a trusted technical partner &mdash; not another agency.
-          </p>
-
-          <div class="grid grid-cols-2 gap-6">
-            <div class="border-l-2 border-blue-500 pl-4">
-              <div class="text-2xl font-bold text-slate-900">20+</div>
-              <div class="text-sm text-slate-500">Years Experience</div>
-            </div>
-            <div class="border-l-2 border-blue-500 pl-4">
-              <div class="text-2xl font-bold text-slate-900">DACH</div>
-              <div class="text-sm text-slate-500">Region Focus</div>
-            </div>
-            <div class="border-l-2 border-emerald-500 pl-4">
-              <div class="text-2xl font-bold text-slate-900">Enterprise</div>
-              <div class="text-sm text-slate-500">Grade Solutions</div>
-            </div>
-            <div class="border-l-2 border-emerald-500 pl-4">
-              <div class="text-2xl font-bold text-slate-900">Hands-on</div>
-              <div class="text-sm text-slate-500">Implementation</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fade-in flex flex-col items-center gap-6">
-          <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-8 text-center">
-            <img src="/img/oliver.jpg" alt="Oliver Selinger" class="w-24 h-24 rounded-full mx-auto mb-6 object-cover">
-            <h3 class="text-lg font-semibold text-slate-900 mb-1">Oliver Selinger</h3>
-            <p class="text-sm text-slate-500 mb-4">Founder &amp; Principal Consultant</p>
-            <p class="text-sm text-slate-500 leading-relaxed">
-              Software architect with 20+ years in enterprise IT. Specialized in distributed systems, cloud architecture, and AI integration. Committed to clean code and maintainable solutions.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════ CTA ═══════════════════════════ -->
-  <section class="py-24 text-white relative overflow-hidden">
-    <div class="absolute inset-0">
-      <img src="/img/cta-bg.jpg" alt="" class="w-full h-full object-cover">
-      <div class="absolute inset-0 bg-slate-900/85"></div>
-    </div>
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8 text-center relative z-10">
-      <div class="max-w-2xl mx-auto fade-in">
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Let's assess where you stand.</h2>
-        <p class="text-lg text-slate-400 leading-relaxed mb-10">
-          Book a free 45-minute architecture review. No pitch, no obligation &mdash; just an honest technical assessment of your current systems and what modernization could unlock for you.
-        </p>
-        <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-white text-slate-900 text-base font-semibold px-8 py-4 rounded-xl hover:bg-slate-100 transition-colors shadow-lg">
-          Book Your Free Review
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <p class="text-sm text-slate-500 mt-4">Typically responds within 24 hours.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
-  <section id="contact" class="py-24 scroll-mt-20">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-        <!-- Left: copy -->
-        <div class="fade-in">
-          <p class="text-sm font-semibold text-blue-600 uppercase tracking-widest mb-3">Contact</p>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-6">
-            Let's talk about your project.
-          </h2>
-          <p class="text-lg text-slate-500 leading-relaxed mb-8">
-            Whether you need cloud migration, AI integration, or an architecture review &mdash; tell us about your challenge. We'll get back to you within 24 hours.
-          </p>
-
-          <div class="space-y-4 text-sm text-slate-600">
-            <div class="flex items-center gap-3">
-              <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-              <span>o<!--nospam-->ffice@<!--nospam-->selinger.co.at</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 0115 0z"/></svg>
-              <span>Vienna, Austria</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: form -->
-        <div class="fade-in">
-          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+        <div class="lg:col-span-6 lg:col-start-7">
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="bg-white border border-rule rounded-md p-6 sm:p-8 space-y-5">
             <input type="hidden" name="access_key" value="53d41f72-cf68-41dc-9e14-76efd8402018">
             <input type="hidden" name="subject" value="New inquiry from selinger.co.at">
             <input type="hidden" name="redirect" value="https://selinger.co.at/#contact">
-            <input type="checkbox" name="botcheck" class="hidden" style="display:none">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+
+            <div class="grid sm:grid-cols-2 gap-5">
               <div>
-                <label for="name" class="block text-sm font-medium text-slate-700 mb-1.5">Name</label>
-                <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow" placeholder="Your name">
+                <label for="name" class="block text-sm font-medium mb-1.5">Name</label>
+                <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-4 py-3 bg-paper border border-rule rounded-md focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink">
               </div>
               <div>
-                <label for="company" class="block text-sm font-medium text-slate-700 mb-1.5">Company</label>
-                <input type="text" id="company" name="company" class="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow" placeholder="Your company">
+                <label for="company" class="block text-sm font-medium mb-1.5">Company <span class="text-muted font-normal">(optional)</span></label>
+                <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-4 py-3 bg-paper border border-rule rounded-md focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink">
               </div>
             </div>
 
             <div>
-              <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
-              <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow" placeholder="you@company.com">
+              <label for="email" class="block text-sm font-medium mb-1.5">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" class="w-full px-4 py-3 bg-paper border border-rule rounded-md focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink">
             </div>
+
+            <fieldset>
+              <legend class="block text-sm font-medium mb-2">What do you need?</legend>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer"><input type="radio" name="service" value="Build a product" class="peer sr-only"><span class="inline-block px-4 py-2 rounded-md border border-rule text-sm peer-checked:bg-ink peer-checked:text-paper peer-checked:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-signal peer-focus-visible:outline-offset-2">Build a product</span></label>
+                <label class="cursor-pointer"><input type="radio" name="service" value="AI in production" class="peer sr-only"><span class="inline-block px-4 py-2 rounded-md border border-rule text-sm peer-checked:bg-ink peer-checked:text-paper peer-checked:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-signal peer-focus-visible:outline-offset-2">AI in production</span></label>
+                <label class="cursor-pointer"><input type="radio" name="service" value="Review or modernize" class="peer sr-only"><span class="inline-block px-4 py-2 rounded-md border border-rule text-sm peer-checked:bg-ink peer-checked:text-paper peer-checked:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-signal peer-focus-visible:outline-offset-2">Review or modernize</span></label>
+                <label class="cursor-pointer"><input type="radio" name="service" value="Something else" class="peer sr-only"><span class="inline-block px-4 py-2 rounded-md border border-rule text-sm peer-checked:bg-ink peer-checked:text-paper peer-checked:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-signal peer-focus-visible:outline-offset-2">Something else</span></label>
+              </div>
+            </fieldset>
 
             <div>
-              <label for="service" class="block text-sm font-medium text-slate-700 mb-1.5">What do you need help with?</label>
-              <select id="service" name="service" class="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow appearance-none bg-white bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%236b7280%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat pr-10">
-                <option value="">Select a service...</option>
-                <option value="cloud">Cloud Migration &amp; Architecture</option>
-                <option value="ai">AI Integration &amp; Automation</option>
-                <option value="architecture">Architecture Review &amp; Audit</option>
-                <option value="other">Other</option>
-              </select>
+              <label for="message" class="block text-sm font-medium mb-1.5">Your project</label>
+              <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 bg-paper border border-rule rounded-md focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink resize-y" placeholder="What you are building, what's in the way, and when you'd like to start"></textarea>
             </div>
 
-            <div>
-              <label for="message" class="block text-sm font-medium text-slate-700 mb-1.5">Tell us about your project</label>
-              <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow resize-none" placeholder="Describe your current challenge and what you're looking to achieve..."></textarea>
-            </div>
+            <button type="submit" class="w-full bg-signal text-white font-semibold px-7 py-4 rounded-md hover:bg-signal-dark transition-colors">Send message</button>
 
-            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 text-white text-base font-semibold px-8 py-4 rounded-xl hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/10">
-              Send Message
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
+            <p class="text-xs text-muted">Your message is delivered through Web3Forms. See the <a href="/datenschutz.html" class="underline">privacy policy</a>.</p>
 
-            <div id="form-success" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm p-4 text-center">
-              Thank you! Your message has been sent. We'll get back to you within 24 hours.
-            </div>
-            <div id="form-error" class="hidden rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm p-4 text-center">
-              Something went wrong. Please try again or email us at
-              <a href="mailto:office@selinger.co.at" class="underline">office@selinger.co.at</a>.
-            </div>
+            <div id="form-success" role="status" class="hidden rounded-md bg-ink text-paper text-sm p-4">Message sent. I'll get back to you within one working day.</div>
+            <div id="form-error" role="alert" class="hidden rounded-md border border-signal text-signal-dark text-sm p-4">The message was not sent. Check your connection and try again, or write to <a href="mailto:office@selinger.co.at" class="underline">office@selinger.co.at</a>.</div>
           </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
-  <footer class="bg-slate-900 text-white py-12">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
-        <div>
-          <div class="flex flex-col leading-tight mb-2">
-            <span class="text-lg font-bold">Selinger</span>
-            <span class="text-xs text-slate-500 font-medium">IT Consulting KG</span>
-          </div>
-          <p class="text-sm text-slate-500">Cloud &middot; AI &middot; Enterprise Architecture</p>
-        </div>
-        <div class="flex gap-8">
-          <a href="/impressum.html" class="text-sm text-slate-400 hover:text-white transition-colors">Impressum</a>
-          <a href="/datenschutz.html" class="text-sm text-slate-400 hover:text-white transition-colors">Datenschutz</a>
-        </div>
-      </div>
-      <div class="pt-8 border-t border-slate-800">
-        <p class="text-sm text-slate-600">&copy; 2025 Selinger - IT Consulting KG. All rights reserved.</p>
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="bg-ink text-paper/70 py-10 text-sm">
+    <div class="max-w-[1180px] mx-auto px-6 lg:px-10 flex flex-col md:flex-row justify-between gap-6">
+      <p>&copy; 2026 Selinger IT Consulting KG, Vienna</p>
+      <div class="flex gap-6">
+        <a href="/impressum.html" class="hover:text-paper">Impressum</a>
+        <a href="/datenschutz.html" class="hover:text-paper">Datenschutz</a>
+        <a href="https://github.com/oliverselinger" class="hover:text-paper" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/oliver-selinger-empowering-privacy" class="hover:text-paper" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </footer>
