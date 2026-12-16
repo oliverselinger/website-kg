@@ -31,7 +31,9 @@ if (toggle && menu) {
   menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 }
 
-// Contact form: Web3Forms submission without leaving the page
+// Contact form: posted to the asq helpdesk (desk "kunden", form "contact") without leaving the page.
+// asq.submit comes from https://asq.selinger.co.at/f/pow.js: it fetches a challenge, solves the
+// proof of work and posts JSON; it throws on any error.
 const form = document.getElementById("contact-form");
 if (form) {
   const button = form.querySelector('button[type="submit"]');
@@ -47,13 +49,18 @@ if (form) {
     button.textContent = "Sending…";
 
     try {
-      const res = await fetch(form.action, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      if (!window.asq) throw new Error("asq not loaded");
+      const data = new FormData(form);
+      const fields = {};
+      for (const k of ["company", "service"]) if (data.get(k)) fields[k] = data.get(k);
+      await window.asq.submit(form.action, {
+        email: data.get("email"),
+        name: data.get("name"),
+        subject: "New inquiry from selinger.co.at",
+        text: data.get("message"),
+        lang: "en",
+        fields,
       });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.message);
       success.classList.remove("hidden");
       form.reset();
     } catch {
